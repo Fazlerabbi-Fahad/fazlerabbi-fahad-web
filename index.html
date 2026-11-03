@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" data-theme="morning">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%SITE_TITLE%</title>
+    <meta name="description" content="%SITE_DESCRIPTION%" />
+    <meta name="author" content="%PERSON_NAME%" />
+    <meta name="theme-color" content="#F3F1EA" />
+    <link rel="canonical" href="%SITE_URL%/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="%PERSON_NAME%" />
+    <meta property="og:title" content="%SITE_TITLE%" />
+    <meta property="og:description" content="%SITE_DESCRIPTION%" />
+    <meta property="og:url" content="%SITE_URL%/" />
+    <meta property="og:image" content="%SITE_URL%%OG_IMAGE%" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="%LOCALE%" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="%SITE_TITLE%" />
+    <meta name="twitter:description" content="%SITE_DESCRIPTION%" />
+    <meta name="twitter:image" content="%SITE_URL%%OG_IMAGE%" />
+
+    <!-- Self-hosted fonts (see src/styles.css). The display serif is preloaded; it carries the first screen. -->
+    <link rel="preload" href="/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/fraunces-roman.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script>
+      try {
+        if (localStorage.getItem('stillwater-theme') === 'dusk') {
+          document.documentElement.dataset.theme = 'dusk';
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#121816');
+        }
+      } catch (e) {}
+    </script>
+    <script type="application/ld+json">%JSON_LD%</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 2rem; font-family: serif">
+        %PERSON_NAME%, %PERSON_TITLE% in Dhaka. Email: <a href="mailto:%EMAIL%">%EMAIL%</a>
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
