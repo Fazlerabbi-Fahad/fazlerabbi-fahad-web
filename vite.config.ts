@@ -35,7 +35,7 @@ function seoFromContent(): Plugin {
   };
 
   const sitemap = () => {
-    const urls = ['/', ...projects.map((p) => `/work/${p.slug}`)];
+    const urls = [ ...projects.map((p) => `/work/${p.slug}`)];
     const today = new Date().toISOString().slice(0, 10);
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

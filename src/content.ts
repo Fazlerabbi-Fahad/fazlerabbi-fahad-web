@@ -45,7 +45,7 @@ export type NowItem = { title: string; note: string; status: string };
 
 // ─── Site / SEO ────────────────────────────────────────────────────────────────
 export const site = {
-  url: "https://fazlerabbi-fahad.web.app/",
+  url: "https://fazlerabbi-fahad.web.app",
   title: "Fazle Rabbi Fahad · Software Engineer in Dhaka",
   description:
     "Fazle Rabbi Fahad is a software engineer in Dhaka, Bangladesh, building calm, fast software with ASP.NET Core, C#, Angular, React and SQL Server.",
