@@ -1,0 +1,314 @@
+@import 'tailwindcss';
+
+/* ── Fonts (self-hosted, latin subset) ─────────────────────────────────────
+   Fraunces & JetBrains Mono: SIL Open Font License. Satoshi: Fontshare (ITF Free Font License). */
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-roman.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Fraunces';
+  src: url('/fonts/fraunces-italic.woff2') format('woff2');
+  font-style: italic;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Satoshi';
+  src: url('/fonts/satoshi-500.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+/* ── Tokens ─────────────────────────────────────────────────────────────── */
+:root {
+  --c-ground: #f3f1ea;
+  --c-surface: #e8e6dd;
+  --c-ink: #1f2a26;
+  /* Spec muted is #66706B; nudged one step deeper so small text stays AA over the light shader. */
+  --c-muted: #5e6863;
+  --c-line: #66706b;
+  --c-accent: #6e8f7a;
+  /* Accent for text (links): sage deepened to pass AA on rice paper. */
+  --c-accent-ink: #4a6656;
+  --c-scrim: rgb(243 241 234 / 0.72);
+  --day: 0;
+  color-scheme: light;
+}
+
+:root[data-theme='dusk'] {
+  --c-ground: #121816;
+  --c-surface: #1a2320;
+  --c-ink: #e6e9e2;
+  --c-muted: #95a29b;
+  --c-line: #95a29b;
+  --c-accent: #9dbba6;
+  --c-accent-ink: #9dbba6;
+  --c-scrim: rgb(18 24 22 / 0.7);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-ground: var(--c-ground);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-line: var(--c-line);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+
+  --font-display: 'Fraunces', 'Iowan Old Style', 'Palatino Linotype', serif;
+  --font-sans: 'Satoshi', 'Avenir Next', 'Segoe UI Variable Text', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+
+  --radius-sm: 2px;
+  --radius: 4px;
+
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Base ───────────────────────────────────────────────────────────────── */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+  html.scroll-locked {
+    overflow: hidden;
+  }
+
+  body {
+    background: var(--c-ground);
+    color: var(--c-ink);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.75;
+    overflow-x: clip;
+    transition:
+      background-color 1.2s var(--ease-calm),
+      color 1.2s var(--ease-calm);
+  }
+
+  ::selection {
+    background: var(--c-accent);
+    color: var(--c-ground);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--c-accent);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}
+
+/* ── Type helpers ───────────────────────────────────────────────────────── */
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .display-hero {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(3.5rem, 11vw, 11rem);
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .display-h2 {
+    font-family: var(--font-display);
+    font-weight: 200;
+    font-size: clamp(2.5rem, 6vw, 5.5rem);
+    line-height: 1;
+    letter-spacing: -0.015em;
+    font-variation-settings: 'opsz' 144;
+  }
+
+  .gutter {
+    padding-inline: clamp(1rem, 5vw, 6rem);
+  }
+
+  /* Links: ink text, sage underline that grows on hover. */
+  .link {
+    background-image: linear-gradient(var(--c-accent), var(--c-accent));
+    background-size: 100% 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.6s var(--ease-calm), color 0.3s;
+    padding-bottom: 2px;
+  }
+  .link:hover {
+    color: var(--c-accent-ink);
+    background-size: 100% 2px;
+  }
+
+  .split-line {
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link {
+    position: fixed;
+    left: 1rem;
+    top: 1rem;
+    z-index: 100;
+    transform: translateY(-200%);
+    background: var(--c-ink);
+    color: var(--c-ground);
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+}
+
+/* ── Day field fallback (shows when WebGL is unavailable, and under the canvas while it loads) ── */
+.day-field {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 80% 10%, #d5e2e4 0%, transparent 60%),
+    radial-gradient(120% 90% at 10% 90%, #e6ecea 0%, transparent 70%),
+    #e6ecea;
+}
+.day-field > i {
+  position: absolute;
+  inset: 0;
+}
+.day-field .dawn {
+  background:
+    radial-gradient(90% 70% at 20% 20%, #efe6d4 0%, transparent 65%),
+    radial-gradient(100% 80% at 85% 70%, #b9cbbe 0%, transparent 70%),
+    #dce5e1;
+  opacity: clamp(0, calc(1 - var(--day) * 2), 1);
+}
+.day-field .dusk {
+  background:
+    radial-gradient(90% 70% at 75% 25%, #e9d3b8 0%, transparent 65%),
+    radial-gradient(100% 80% at 15% 80%, #8fa79a 0%, transparent 70%),
+    #d9b7a6;
+  opacity: clamp(0, calc(var(--day) * 2 - 1), 1);
+}
+[data-theme='dusk'] .day-field {
+  background:
+    radial-gradient(120% 80% at 80% 10%, #1c2a2c 0%, transparent 60%),
+    #151d1c;
+}
+[data-theme='dusk'] .day-field .dawn {
+  background:
+    radial-gradient(90% 70% at 20% 20%, #1d2723 0%, transparent 65%),
+    radial-gradient(100% 80% at 85% 70%, #1b2a28 0%, transparent 70%),
+    #131a18;
+}
+[data-theme='dusk'] .day-field .dusk {
+  background:
+    radial-gradient(90% 70% at 75% 25%, #2c2520 0%, transparent 65%),
+    radial-gradient(100% 80% at 15% 80%, #1c2823 0%, transparent 70%),
+    #171c1a;
+}
+
+/* Fine grain over the field. */
+.grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+[data-theme='dusk'] .grain {
+  mix-blend-mode: screen;
+  opacity: 0.05;
+}
+
+/* Contact sits in the dusk part of the field; deepen secondary text there in Morning for AA. */
+:root:not([data-theme='dusk']) .on-dusk {
+  --c-muted: #3f4944;
+  --c-accent-ink: #34503f;
+}
+
+/* Experience timeline: the active role's dot glows sage. */
+.exp-dot {
+  transition:
+    background-color 0.9s var(--ease-calm),
+    border-color 0.9s var(--ease-calm),
+    box-shadow 1.2s var(--ease-calm);
+}
+.exp-dot.is-active {
+  background: var(--c-accent);
+  border-color: var(--c-accent);
+  box-shadow:
+    0 0 0 5px color-mix(in srgb, var(--c-accent) 18%, transparent),
+    0 0 22px 4px color-mix(in srgb, var(--c-accent) 45%, transparent);
+}
+
+/* Custom cursor: only when the cursor component is active. */
+html.has-cursor,
+html.has-cursor * {
+  cursor: none !important;
+}
