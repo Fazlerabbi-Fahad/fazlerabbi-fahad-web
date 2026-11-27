@@ -1,0 +1,38 @@
+.grid {
+  row-gap: var(--space-7);
+}
+
+.copy {
+  grid-column: 1 / -1;
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+  max-width: 68ch;
+}
+
+.facts {
+  grid-column: 1 / -1;
+  align-self: start;
+  border-top: 1px solid var(--border);
+}
+
+.fact {
+  display: grid;
+  gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.fact dd {
+  font-size: var(--fs-small);
+}
+
+@media (min-width: 900px) {
+  .copy {
+    grid-column: 1 / span 7;
+  }
+
+  .facts {
+    grid-column: 9 / -1;
+  }
+}

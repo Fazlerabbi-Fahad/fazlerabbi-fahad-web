@@ -1,0 +1,28 @@
+.list {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  row-gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.term,
+.items {
+  grid-column: 1 / -1;
+}
+
+.term {
+  padding-top: 0.2em;
+}
+
+@media (min-width: 768px) {
+  .term {
+    grid-column: 1 / span 3;
+  }
+
+  .items {
+    grid-column: 4 / -1;
+  }
+}

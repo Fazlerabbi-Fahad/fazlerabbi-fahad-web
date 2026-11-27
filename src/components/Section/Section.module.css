@@ -1,0 +1,46 @@
+.section,
+.band {
+  padding-block: var(--space-8);
+  border-top: 1px solid var(--border);
+}
+
+.band {
+  background: var(--surface);
+}
+
+.heading {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  font-size: var(--fs-h2);
+}
+
+/* The one signature detail: a 2px signal-red tick beside each section heading. */
+.heading::before {
+  content: '';
+  flex: none;
+  width: 2px;
+  height: 0.8em;
+  background: var(--accent);
+}
+
+@media (min-width: 768px) {
+  .section,
+  .band {
+    padding-block: var(--space-9);
+  }
+
+  .heading {
+    margin-bottom: var(--space-7);
+  }
+}
+
+@media (min-width: 768px) {
+  /* Hang the tick in the margin so the heading text lines up with the content. */
+  .heading::before {
+    position: absolute;
+    left: calc(-1 * var(--space-4));
+  }
+}

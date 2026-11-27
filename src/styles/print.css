@@ -1,0 +1,84 @@
+@media print {
+  @page {
+    margin: 14mm 16mm;
+  }
+
+  :root,
+  :root[data-theme='dark'] {
+    --bg: #fff;
+    --surface: #fff;
+    --border: #bbb;
+    --text: #000;
+    --text-muted: #333;
+    --text-subtle: #444;
+    --accent: #000;
+    --accent-ink: #000;
+    color-scheme: light;
+  }
+
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+    background: #fff;
+    color: #000;
+  }
+
+  .no-print,
+  .skip-link,
+  header[role='banner'],
+  footer[role='contentinfo'] {
+    display: none !important;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  main a[href^='http']::after,
+  main a[href^='mailto']::after {
+    content: ' (' attr(href) ')';
+    font-family: var(--font-mono);
+    font-size: 8.5pt;
+    color: #333;
+    word-break: break-all;
+  }
+
+  main a[href^='mailto']::after {
+    content: '';
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  section {
+    padding-block: 0 !important;
+    margin-bottom: 14pt;
+  }
+
+  h1 {
+    font-size: 18pt !important;
+  }
+
+  h2 {
+    font-size: 13pt !important;
+    margin-bottom: 6pt !important;
+    break-after: avoid;
+  }
+
+  h2::before {
+    display: none !important;
+  }
+
+  li,
+  article,
+  dl > div {
+    break-inside: avoid;
+  }
+
+  img,
+  figure {
+    display: none !important;
+  }
+}

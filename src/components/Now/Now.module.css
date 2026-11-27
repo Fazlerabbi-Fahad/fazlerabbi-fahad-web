@@ -1,0 +1,42 @@
+.list {
+  border-top: 1px solid var(--border);
+}
+
+.row {
+  row-gap: var(--space-1);
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--border);
+}
+
+.status,
+.text {
+  grid-column: 1 / -1;
+}
+
+.status {
+  padding-top: 0.2em;
+}
+
+.text {
+  display: grid;
+  gap: var(--space-1);
+  max-width: 68ch;
+}
+
+.title {
+  font-weight: 600;
+}
+
+.note {
+  color: var(--text-muted);
+}
+
+@media (min-width: 768px) {
+  .status {
+    grid-column: 1 / span 3;
+  }
+
+  .text {
+    grid-column: 4 / -1;
+  }
+}

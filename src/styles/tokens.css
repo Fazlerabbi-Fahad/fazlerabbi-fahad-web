@@ -1,0 +1,83 @@
+/* Design tokens. Red is a signal colour: links on hover, active nav, focus, one tick per section. */
+:root {
+  --bg: #ffffff;
+  --surface: #f6f6f5; /* cards, subtle bands */
+  --border: #e4e4e2;
+  --text: #1c1d1f; /* graphite */
+  --text-muted: #5e6166;
+  --text-subtle: #6b6e73; /* darkened from #8A8D92 so small text passes AA (5.1:1) */
+  --accent: #d7261e; /* signal red */
+  --accent-ink: #b01e17; /* red text on white, 6.9:1 */
+  --focus: #d7261e;
+
+  --radius: 6px;
+  --maxw: 1080px;
+  --gutter: 16px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  --font-sans: 'Inter', 'Inter Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Consolas, monospace;
+  --fs-hero: clamp(2rem, 1.2rem + 3.4vw, 3.25rem); /* 32 → 52px */
+  --fs-h2: clamp(1.75rem, 1.5rem + 0.9vw, 2rem); /* 28 → 32px */
+  --fs-h3: 1.25rem;
+  --fs-body: 1.0625rem; /* 17px */
+  --fs-small: 0.9375rem; /* 15px */
+  --fs-meta: 0.8125rem; /* 13px */
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur: 180ms;
+  --header-h: 64px;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #141517;
+    --surface: #1d1f22;
+    --border: #2e3034;
+    --text: #ededed;
+    --text-muted: #a4a7ac;
+    --text-subtle: #8e9196;
+    --accent: #ff4a3d;
+    --accent-ink: #ff6a5f;
+    --focus: #ff4a3d;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #141517;
+  --surface: #1d1f22;
+  --border: #2e3034;
+  --text: #ededed;
+  --text-muted: #a4a7ac;
+  --text-subtle: #8e9196;
+  --accent: #ff4a3d;
+  --accent-ink: #ff6a5f;
+  --focus: #ff4a3d;
+  color-scheme: dark;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 32px;
+  }
+}
+
+/* Metric-matched fallback so the swap to Inter doesn't shift layout. */
+@font-face {
+  font-family: 'Inter Fallback';
+  src: local('Arial');
+  size-adjust: 107.12%;
+  ascent-override: 90.44%;
+  descent-override: 22.52%;
+  line-gap-override: 0%;
+}
