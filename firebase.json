@@ -2,7 +2,6 @@
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
-    "cleanUrls": true,
     "redirects": [{ "source": "/work/**", "destination": "/#projects", "type": 301 }],
     "headers": [
       {
