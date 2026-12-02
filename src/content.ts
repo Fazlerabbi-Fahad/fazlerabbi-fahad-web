@@ -58,7 +58,7 @@ export const links = {
   email: 'fazlerabbifahad.54@gmail.com',
   github: 'https://github.com/Fazlerabbi-Fahad',
   linkedin: 'https://www.linkedin.com/in/fazle-rabbi-fahad/',
-  resume: '/resume.pdf',
+  resume: '/Software Engineer-Fazle Rabbi Fahad.pdf',
 };
 
 export const about = {

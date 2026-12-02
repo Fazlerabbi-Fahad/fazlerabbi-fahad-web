@@ -124,6 +124,7 @@
 .mobileList {
   display: grid;
   padding-block: var(--space-3);
+  margin-left:15px;
 }
 
 .mobileList .navLink {
