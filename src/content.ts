@@ -80,10 +80,17 @@ export const about = {
 export const experience: Role[] = [
   {
     company: 'PriyoShop',
-    role: 'Software Engineer (Front-end & APIs)',
+    role: 'Front-end Developer (Front-end & APIs)',
     start: 'Jul 2024',
     end: 'Present',
     bullets: [
+      {
+        text: 'Develop Angular dashboards with NgRx for order processing and inventory management',
+      },
+      {
+        text: 'Deliver distribution management, hub dashboard and asset management modules',
+        outcome: 'TODO: e.g. "adopted by N distribution hubs"',
+      },
       {
         text: 'Build RESTful APIs in ASP.NET Core (C#) for POS, restaurant and retail management systems',
         outcome: 'TODO: e.g. "used by N retailers" or "handling N orders a day"',
@@ -91,13 +98,6 @@ export const experience: Role[] = [
       {
         text: 'Optimize Entity Framework Core models and SQL Server queries',
         outcome: 'TODO: e.g. "reducing report query time by N%"',
-      },
-      {
-        text: 'Develop Angular dashboards with NgRx for order processing and inventory management',
-      },
-      {
-        text: 'Deliver distribution management, hub dashboard and asset management modules',
-        outcome: 'TODO: e.g. "adopted by N distribution hubs"',
       },
     ],
     tags: ['ASP.NET Core', 'C#', 'EF Core', 'SQL Server', 'Angular', 'NgRx'],
